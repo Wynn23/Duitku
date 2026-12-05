@@ -1,0 +1,106 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  web:
+    name: Build web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Siapkan .env
+        run: cp .env.example .env
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Zip build web
+        run: |
+          cd dist
+          zip -r ../duitku-web.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duitku-web
+          path: duitku-web.zip
+          if-no-files-found: error
+
+  apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35 build-tools;34.0.0 build-tools;35.0.0 platform-tools"
+
+      - name: Siapkan .env
+        run: cp .env.example .env
+
+      - run: npm ci
+
+      - name: Build web (offline) + sync Capacitor
+        run: npm run build:apk
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Siapkan artefak
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/Duitku.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duitku-apk
+          path: release/Duitku.apk
+          if-no-files-found: error
+
+  release:
+    name: Buat GitHub Release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [web, apk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Siapkan file rilis
+        run: |
+          mkdir -p release
+          cp artifacts/duitku-apk/Duitku.apk "release/Duitku-${GITHUB_REF_NAME}.apk"
+          cp artifacts/duitku-web/duitku-web.zip "release/Duitku-web-${GITHUB_REF_NAME}.zip"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Duitku ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release/*
