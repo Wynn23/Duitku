@@ -37,14 +37,14 @@ export default function ConfirmDialog({
         type="button"
         aria-label="Tutup dialog"
         onClick={onCancel}
-        className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-sm"
+        className="animate-fade absolute inset-0 cursor-default bg-black/75 backdrop-blur-sm"
       />
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
         aria-describedby="confirm-desc"
-        className="relative w-full max-w-sm rounded-2xl border border-line bg-surface p-6 shadow-2xl"
+        className="glass-strong animate-pop relative w-full max-w-sm rounded-2xl p-6 shadow-2xl"
       >
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-clay-soft text-clay">
           <AlertTriangle className="h-5 w-5" />
@@ -64,7 +64,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="flex-1 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-paper-deep disabled:opacity-60"
+            className="flex-1 rounded-xl border border-line bg-white/[0.03] px-4 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-white/[0.06] disabled:opacity-60"
           >
             Batal
           </button>
@@ -72,7 +72,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-clay px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-clay/90 disabled:opacity-70"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-900/30 transition hover:from-rose-400 hover:to-rose-500 disabled:opacity-70"
           >
             {loading ? (
               <>

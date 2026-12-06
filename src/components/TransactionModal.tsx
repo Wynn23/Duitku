@@ -127,13 +127,13 @@ export default function TransactionModal({
         type="button"
         aria-label="Tutup dialog"
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-sm"
+        className="animate-fade absolute inset-0 cursor-default bg-black/70 backdrop-blur-sm"
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="transaction-modal-title"
-        className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 shadow-2xl sm:rounded-3xl"
+        className="glass-strong animate-sheet relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] p-6 shadow-2xl sm:rounded-[28px]"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -151,21 +151,21 @@ export default function TransactionModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="rounded-lg p-1.5 text-ink-soft transition hover:bg-paper-deep hover:text-ink"
+            className="rounded-lg p-1.5 text-ink-soft transition hover:bg-white/5 hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-paper-deep p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-black/30 p-1">
             <button
               type="button"
               onClick={() => changeType("EXPENSE")}
               aria-pressed={type === "EXPENSE"}
               className={`rounded-lg py-2 text-sm font-semibold transition ${
                 type === "EXPENSE"
-                  ? "bg-surface text-clay shadow-sm"
+                  ? "bg-white/10 text-clay shadow-sm ring-1 ring-white/10"
                   : "text-ink-soft hover:text-ink"
               }`}
             >
@@ -177,7 +177,7 @@ export default function TransactionModal({
               aria-pressed={type === "INCOME"}
               className={`rounded-lg py-2 text-sm font-semibold transition ${
                 type === "INCOME"
-                  ? "bg-surface text-leaf shadow-sm"
+                  ? "bg-white/10 text-leaf shadow-sm ring-1 ring-white/10"
                   : "text-ink-soft hover:text-ink"
               }`}
             >
@@ -192,7 +192,7 @@ export default function TransactionModal({
             >
               Nominal
             </label>
-            <div className="flex items-center gap-2 rounded-xl border border-line bg-paper/60 px-4 py-3 transition focus-within:border-leaf focus-within:ring-4 focus-within:ring-leaf/10">
+            <div className="flex items-center gap-2 rounded-xl border border-line bg-black/30 px-4 py-3 transition focus-within:border-leaf/60 focus-within:ring-4 focus-within:ring-leaf/10">
               <span className="text-sm font-semibold text-ink-soft">Rp</span>
               <input
                 id="transaction-amount"
@@ -222,7 +222,7 @@ export default function TransactionModal({
                 id="transaction-category"
                 value={categoryId}
                 onChange={(event) => setCategoryId(event.target.value)}
-                className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none transition focus:border-leaf focus:ring-4 focus:ring-leaf/10"
+                className="w-full rounded-xl border border-line bg-black/30 px-3 py-2.5 text-sm text-ink outline-none transition focus:border-leaf focus:ring-4 focus:ring-leaf/10"
               >
                 <option value="">Tanpa kategori</option>
                 {filteredCategories.map((category) => (
@@ -246,7 +246,7 @@ export default function TransactionModal({
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
                 required
-                className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none transition focus:border-leaf focus:ring-4 focus:ring-leaf/10"
+                className="w-full rounded-xl border border-line bg-black/30 px-3 py-2.5 text-sm text-ink outline-none transition focus:border-leaf focus:ring-4 focus:ring-leaf/10"
               />
             </div>
           </div>
@@ -265,14 +265,14 @@ export default function TransactionModal({
               onChange={(event) => setNote(event.target.value)}
               placeholder="Misal: makan siang di kantin"
               maxLength={200}
-              className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-soft/45 focus:border-leaf focus:ring-4 focus:ring-leaf/10"
+              className="w-full rounded-xl border border-line bg-black/30 px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-soft/45 focus:border-leaf focus:ring-4 focus:ring-leaf/10"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl border border-clay/25 bg-clay-soft px-4 py-3 text-sm text-clay"
+              className="flex items-start gap-2.5 rounded-xl border border-clay/30 bg-clay-soft px-4 py-3 text-sm text-clay"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
@@ -283,14 +283,14 @@ export default function TransactionModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-paper-deep"
+              className="flex-1 rounded-xl border border-line bg-white/[0.03] px-4 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-white/[0.06]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-moss px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-moss/20 transition hover:bg-moss-deep disabled:opacity-70"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl grad-primary px-4 py-2.5 text-sm font-extrabold transition active:scale-[0.99] disabled:opacity-70"
             >
               {saving ? (
                 <>

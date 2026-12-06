@@ -1,6 +1,6 @@
 {
   "name": "catatan-keuangan",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Duitku - catatan keuangan pribadi (React + Vite + Express)",
@@ -23,6 +23,8 @@
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",

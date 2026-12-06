@@ -18,8 +18,7 @@ dan berjalan **offline** — data transaksi disimpan di perangkat lewat
 - Donut chart pengeluaran per kategori + insight cepat.
 - Bar chart arus kas 6 bulan terakhir.
 - Filter transaksi berdasarkan jenis, bulan, dan pencarian teks.
-- UI responsif (sidebar desktop, header + nav mobile) dengan tema hangat
-  "paper & moss" dan dukungan `prefers-reduced-motion`.
+- UI premium bertema gelap "nocturne" (glassmorphism, aksen emerald-gold), sidebar desktop, app bar + bottom navigation ala Android, dan dukungan `prefers-reduced-motion`.
 - APK Android dengan ikon & splash screen Duitku.
 
 ## Teknologi
@@ -94,7 +93,7 @@ cd android
 ```
 
 Hasil APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
-File siap-install juga disalin ke `release/Duitku-0.3.0-debug.apk`.
+File siap-install juga disalin ke `release/Duitku-0.4.0-debug.apk`.
 
 Prasyarat build lokal: **JDK 21** dan Android SDK (platform 35 + build-tools).
 APK yang dihasilkan adalah *debug-signed* sehingga bisa langsung dipasang di HP
@@ -112,13 +111,13 @@ Langkah rilis:
 
 ```powershell
 git add .
-git commit -m "release: Duitku 0.3.0"
-git tag v0.3.0
+git commit -m "release: Duitku 0.4.0"
+git tag v0.4.0
 git push origin main --follow-tags
 ```
 
-Di halaman **Releases** repo akan muncul `Duitku-v0.3.0.apk` dan
-`Duitku-web-v0.3.0.zip`. Workflow juga bisa dijalankan manual dari tab
+Di halaman **Releases** repo akan muncul `Duitku-v0.4.0.apk` dan
+`Duitku-web-v0.4.0.zip`. Workflow juga bisa dijalankan manual dari tab
 **Actions → Build & Release → Run workflow** (tanpa membuat release).
 
 ## Script

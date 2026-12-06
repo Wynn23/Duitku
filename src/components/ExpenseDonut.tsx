@@ -14,8 +14,8 @@ export default function ExpenseDonut({
   if (!data.length) {
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-2 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-paper-deep">
-          <PieIcon className="h-6 w-6 text-ink-soft/60" />
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.04] text-ink-soft/60">
+          <PieIcon className="h-6 w-6" />
         </div>
         <p className="text-sm font-semibold text-ink">Belum ada pengeluaran</p>
         <p className="max-w-[230px] text-xs leading-relaxed text-ink-soft">
@@ -48,11 +48,13 @@ export default function ExpenseDonut({
               formatter={(value) => formatCurrency(Number(value))}
               contentStyle={{
                 borderRadius: 14,
-                border: "1px solid #e2dccd",
-                background: "#fffdf8",
+                border: "1px solid rgba(255,255,255,0.12)",
+                background: "#0c1712",
+                color: "#f2eee2",
                 fontSize: 12,
-                boxShadow: "0 12px 32px rgba(24,33,28,0.10)",
+                boxShadow: "0 18px 40px rgba(0,0,0,0.5)",
               }}
+              itemStyle={{ color: "#f2eee2" }}
             />
           </PieChart>
         </ResponsiveContainer>

@@ -16,8 +16,8 @@ export default function TransactionList({
   if (!transactions.length) {
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-paper-deep">
-          <ReceiptText className="h-6 w-6 text-ink-soft/60" />
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.04] text-ink-soft/60">
+          <ReceiptText className="h-6 w-6" />
         </div>
         <p className="text-sm font-semibold text-ink">Belum ada transaksi</p>
         <p className="max-w-[250px] text-xs leading-relaxed text-ink-soft">
@@ -28,7 +28,7 @@ export default function TransactionList({
   }
 
   return (
-    <ul className="divide-y divide-line/70">
+    <ul className="divide-y divide-white/5">
       {transactions.map((tx) => {
         const isIncome = tx.type === "INCOME";
         const color = tx.category?.color ?? "#94a3b8";
@@ -40,11 +40,11 @@ export default function TransactionList({
         return (
           <li
             key={tx.id}
-            className="group flex items-center gap-3 py-3.5 transition-colors hover:bg-paper/60"
+            className="group flex items-center gap-3 py-3.5 transition-colors hover:bg-white/[0.025]"
           >
             <span
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
-              style={{ backgroundColor: `${color}1f`, color }}
+              style={{ backgroundColor: `${color}26`, color }}
             >
               {title.charAt(0).toUpperCase()}
             </span>
@@ -53,7 +53,7 @@ export default function TransactionList({
               <p className="truncate text-sm font-semibold text-ink">{title}</p>
               <p className="truncate text-xs text-ink-soft">
                 {subtitle}
-                <span className="text-ink-soft/55"> • {formatDate(tx.date)}</span>
+                <span className="text-ink-soft/55"> · {formatDate(tx.date)}</span>
               </p>
             </div>
 
